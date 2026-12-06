@@ -54,6 +54,12 @@ toyllm
 The global command continues using this local checkout, so source changes are
 available without reinstalling the tool.
 
+The CLI hides debug logs by default. Enable them only when troubleshooting:
+
+```bash
+TOYLLM_LOG_LEVEL=DEBUG toyllm
+```
+
 Start the browser interface:
 
 ```bash
