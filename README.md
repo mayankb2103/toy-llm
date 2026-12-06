@@ -50,12 +50,15 @@ Start the browser interface:
 uv run toyllm-web
 ```
 
-Run the debug and latency comparison servers on separate ports:
+Start the debug and latency comparison servers together:
 
 ```bash
-uv run toyllm-web --port 8501 --log-level DEBUG --chunk-delay 0.04
-uv run toyllm-web --port 8502 --log-level WARNING --chunk-delay 0
+./scripts/run-servers.sh
 ```
+
+The script keeps both processes attached to the terminal, prefixes their logs,
+and stops both when you press `Ctrl+C`. Override the default ports with
+`TOYLLM_DEBUG_PORT` and `TOYLLM_LATENCY_PORT`.
 
 ## Edit in PyCharm
 

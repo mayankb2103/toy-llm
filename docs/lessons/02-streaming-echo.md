@@ -85,17 +85,19 @@ ToyLLM configures its own logger namespace at `DEBUG` by default. It records
 stream start, chunk sizes, accumulated characters, and completion without
 enabling noisy debug logs from Streamlit or other dependencies.
 
-Run the normal learning configuration:
+Start both comparison modes from one terminal:
 
 ```bash
-uv run toyllm-web --port 8501 --log-level DEBUG --chunk-delay 0.04
+./scripts/run-servers.sh
 ```
 
-When measuring latency, remove logging and the echo backend's artificial delay:
+The script starts:
 
-```bash
-uv run toyllm-web --port 8502 --log-level WARNING --chunk-delay 0
-```
+- `http://127.0.0.1:8501` with debug logging and the visible echo delay.
+- `http://127.0.0.1:8502` with debug logs suppressed and no artificial delay.
+
+Logs from both processes remain visible in the terminal with `debug:8501` and
+`latency:8502` prefixes. Press `Ctrl+C` to stop both processes.
 
 Application modules can create loggers in the normal Python style:
 
