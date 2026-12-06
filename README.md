@@ -1,0 +1,27 @@
+# ToyLLM
+
+ToyLLM is a hands-on course and evolving Python project for learning how modern
+LLM applications are built around a pretrained open-weight model.
+
+The project prioritizes applied LLM engineering:
+
+- Local model inference and token generation
+- Chat and context management
+- Tools and structured output
+- Agent harnesses
+- Memory and retrieval
+- Skills, plugins, and MCP
+- LangGraph orchestration
+- Tracing, evaluation, and token-cost analysis
+
+Transformer training and model internals are treated as a separate learning
+track. The application course begins with a practical understanding of the
+model's inputs, outputs, runtime behavior, and limitations.
+
+## Current material
+
+- [LLM Foundations Primer for Applied Engineers](docs/llm-foundations-primer.md)
+
+The implementation will be developed incrementally. Each abstraction will be
+introduced only after demonstrating the problem it solves and measuring its
+impact on behavior, latency, context usage, and complexity.
