@@ -44,6 +44,16 @@ Start the terminal interface:
 uv run toyllm
 ```
 
+Install the CLI globally in editable mode:
+
+```bash
+uv tool install --editable .
+toyllm
+```
+
+The global command continues using this local checkout, so source changes are
+available without reinstalling the tool.
+
 Start the browser interface:
 
 ```bash
