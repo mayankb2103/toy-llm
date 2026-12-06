@@ -23,7 +23,28 @@ model's inputs, outputs, runtime behavior, and limitations.
 ## Current material
 
 - [LLM Foundations Primer for Applied Engineers](docs/llm-foundations-primer.md)
+- [Lesson 1: One Backend, Two Chat Interfaces](docs/lessons/01-echo-chat.md)
 
 The implementation will be developed incrementally. Each abstraction will be
 introduced only after demonstrating the problem it solves and measuring its
 impact on behavior, latency, context usage, and complexity.
+
+## Run the echo chat
+
+Install the application and development dependencies:
+
+```bash
+uv sync --dev
+```
+
+Start the terminal interface:
+
+```bash
+uv run toyllm
+```
+
+Start the browser interface:
+
+```bash
+uv run toyllm-web
+```

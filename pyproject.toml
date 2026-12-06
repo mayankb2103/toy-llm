@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "toy-llm"
+version = "0.1.0"
+description = "A hands-on project for learning applied LLM engineering"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "streamlit>=1.40,<2",
+]
+
+[project.scripts]
+toyllm = "toyllm.cli:main"
+toyllm-web = "toyllm.web:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10",
+  "ruff>=0.9,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toyllm"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
