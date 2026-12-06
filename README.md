@@ -56,9 +56,9 @@ Start the debug and latency comparison servers together:
 ./scripts/run-servers.sh
 ```
 
-The script keeps both processes attached to the terminal, prefixes their logs,
-and stops both when you press `Ctrl+C`. Override the default ports with
-`TOYLLM_DEBUG_PORT` and `TOYLLM_LATENCY_PORT`.
+The script keeps both processes attached to the terminal and stops both when
+you press `Ctrl+C`. Override the default ports with `TOYLLM_DEBUG_PORT` and
+`TOYLLM_LATENCY_PORT`.
 
 ## Edit in PyCharm
 

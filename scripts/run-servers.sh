@@ -19,14 +19,6 @@ if ! command -v uv >/dev/null 2>&1; then
   exit 1
 fi
 
-prefix_output() {
-  local label="$1"
-
-  while IFS= read -r line || [[ -n "$line" ]]; do
-    printf '[%s] %s\n' "$label" "$line"
-  done
-}
-
 stop_servers() {
   local exit_code="$1"
   trap - EXIT INT TERM
@@ -58,15 +50,13 @@ echo
 uv run toyllm-web \
   --port "$DEBUG_PORT" \
   --log-level DEBUG \
-  --chunk-delay 0.04 \
-  > >(prefix_output "debug:${DEBUG_PORT}") 2>&1 &
+  --chunk-delay 0.04 &
 SERVER_PIDS+=("$!")
 
 uv run toyllm-web \
   --port "$LATENCY_PORT" \
   --log-level WARNING \
-  --chunk-delay 0 \
-  > >(prefix_output "latency:${LATENCY_PORT}") 2>&1 &
+  --chunk-delay 0 &
 SERVER_PIDS+=("$!")
 
 while true; do

@@ -96,8 +96,8 @@ The script starts:
 - `http://127.0.0.1:8501` with debug logging and the visible echo delay.
 - `http://127.0.0.1:8502` with debug logs suppressed and no artificial delay.
 
-Logs from both processes remain visible in the terminal with `debug:8501` and
-`latency:8502` prefixes. Press `Ctrl+C` to stop both processes.
+Logs from both processes remain visible in the terminal without launcher-added
+prefixes. Press `Ctrl+C` to stop both processes.
 
 Application modules can create loggers in the normal Python style:
 
