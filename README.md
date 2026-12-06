@@ -54,11 +54,20 @@ toyllm
 The global command continues using this local checkout, so source changes are
 available without reinstalling the tool.
 
-The CLI hides debug logs by default. Enable them only when troubleshooting:
+The CLI keeps debug output out of the interactive terminal. Logs are written to:
+
+```text
+~/.local/state/toyllm/cli.log
+```
+
+Follow them from another terminal when troubleshooting:
 
 ```bash
-TOYLLM_LOG_LEVEL=DEBUG toyllm
+tail -f ~/.local/state/toyllm/cli.log
 ```
+
+Override the location with `TOYLLM_LOG_FILE` or reduce logging with
+`TOYLLM_LOG_LEVEL=WARNING`.
 
 Start the browser interface:
 

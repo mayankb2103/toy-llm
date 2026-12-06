@@ -111,6 +111,11 @@ logger.debug("useful diagnostic value=%s", value)
 Because the module name begins with `toyllm`, the package logger configuration
 automatically applies.
 
+The interactive CLI sends its debug logs to
+`~/.local/state/toyllm/cli.log` instead of mixing them with prompts and streamed
+responses. Use `tail -f ~/.local/state/toyllm/cli.log` in another terminal when
+you want to observe them.
+
 ## Deliberately deferred
 
 The stream currently contains only strings. Later lessons will introduce
