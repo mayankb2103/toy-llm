@@ -24,6 +24,7 @@ model's inputs, outputs, runtime behavior, and limitations.
 
 - [LLM Foundations Primer for Applied Engineers](docs/llm-foundations-primer.md)
 - [Lesson 1: One Backend, Two Chat Interfaces](docs/lessons/01-echo-chat.md)
+- [Lesson 2: Streaming Before the Model](docs/lessons/02-streaming-echo.md)
 
 The implementation will be developed incrementally. Each abstraction will be
 introduced only after demonstrating the problem it solves and measuring its

@@ -4,19 +4,18 @@ from pathlib import Path
 import streamlit as st
 
 from toyllm.chat import ChatService
+from toyllm.demo import create_demo_chat_service
 
 
 @st.cache_resource
 def get_chat_service() -> ChatService:
-    return ChatService()
+    return create_demo_chat_service()
 
 
 def render_app() -> None:
     st.set_page_config(page_title="ToyLLM", page_icon="💬")
     st.title("ToyLLM")
-    st.caption(
-        "The current backend is intentionally simple: it returns your prompt unchanged."
-    )
+    st.caption("The echo backend streams your prompt back in simulated chunks.")
 
     if "messages" not in st.session_state:
         st.session_state.messages = []
@@ -33,10 +32,9 @@ def render_app() -> None:
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    reply = get_chat_service().reply(prompt)
-    st.session_state.messages.append({"role": "assistant", "content": reply.content})
     with st.chat_message("assistant"):
-        st.markdown(reply.content)
+        response = st.write_stream(get_chat_service().stream_reply(prompt))
+    st.session_state.messages.append({"role": "assistant", "content": response})
 
 
 def main() -> None:

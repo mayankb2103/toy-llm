@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 from toyllm.backends import ChatBackend, EchoBackend
@@ -14,5 +15,8 @@ class ChatService:
     def __init__(self, backend: ChatBackend | None = None) -> None:
         self._backend = backend or EchoBackend()
 
+    def stream_reply(self, prompt: str) -> Iterator[str]:
+        yield from self._backend.stream(prompt)
+
     def reply(self, prompt: str) -> ChatReply:
-        return ChatReply(content=self._backend.generate(prompt))
+        return ChatReply(content="".join(self.stream_reply(prompt)))

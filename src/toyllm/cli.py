@@ -1,6 +1,9 @@
+import sys
 from collections.abc import Callable
+from typing import TextIO
 
 from toyllm.chat import ChatService
+from toyllm.demo import create_demo_chat_service
 
 EXIT_COMMANDS = frozenset({"/exit", "/quit"})
 
@@ -8,27 +11,34 @@ EXIT_COMMANDS = frozenset({"/exit", "/quit"})
 def run_chat(
     service: ChatService | None = None,
     read: Callable[[str], str] = input,
-    write: Callable[[str], None] = print,
+    output: TextIO | None = None,
 ) -> None:
     chat = service or ChatService()
-    write("ToyLLM echo chat. Enter /exit or /quit to stop.")
+    destination = output or sys.stdout
+    destination.write("ToyLLM streaming echo chat. Enter /exit or /quit to stop.\n")
+    destination.flush()
 
     while True:
         try:
             prompt = read("you> ")
         except (EOFError, KeyboardInterrupt):
-            write("")
+            destination.write("\n")
+            destination.flush()
             return
 
         if prompt.strip().lower() in EXIT_COMMANDS:
             return
 
-        reply = chat.reply(prompt)
-        write(f"assistant> {reply.content}")
+        destination.write("assistant> ")
+        for chunk in chat.stream_reply(prompt):
+            destination.write(chunk)
+            destination.flush()
+        destination.write("\n")
+        destination.flush()
 
 
 def main() -> None:
-    run_chat()
+    run_chat(service=create_demo_chat_service())
 
 
 if __name__ == "__main__":
