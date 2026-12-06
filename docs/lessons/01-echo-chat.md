@@ -78,7 +78,6 @@ to the model context.
 2. `src/toyllm/chat.py` defines the application service used by every client.
 3. `src/toyllm/cli.py` adapts terminal input and output.
 4. `src/toyllm/web.py` adapts Streamlit chat components.
-5. `tests/` verifies that the shared behavior is exact and deterministic.
 
 ## Next pressure point
 

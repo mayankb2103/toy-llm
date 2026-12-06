@@ -66,7 +66,6 @@ Open the repository root as the project and select `.venv/bin/python` as the
 Python interpreter. The editable project files are:
 
 - `src/toyllm/` for application code
-- `tests/` for automated tests
 - `docs/` for course material
 - `pyproject.toml` for Python configuration and dependencies
 
