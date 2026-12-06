@@ -90,6 +90,23 @@ The script keeps both processes attached to the terminal and stops both when
 you press `Ctrl+C`. Override the default ports with `TOYLLM_DEBUG_PORT` and
 `TOYLLM_LATENCY_PORT`.
 
+## Run privately over Tailscale
+
+With Tailscale connected on this Mac and the client device:
+
+```bash
+./scripts/run-tailscale.sh
+```
+
+The script runs ToyLLM on loopback port `8510` and exposes it through
+tailnet-only HTTPS. It refuses to replace an existing Tailscale Serve
+configuration and prevents idle sleep while running. Press `Ctrl+C` to stop
+ToyLLM and its Serve process and restore normal sleep behavior.
+
+This does not use Tailscale Funnel and is not public internet hosting. Access is
+controlled by your tailnet membership and ACL/grant policy. Override the local
+port with `TOYLLM_TAILSCALE_PORT`.
+
 ## Edit in PyCharm
 
 Open the repository root as the project and select `.venv/bin/python` as the

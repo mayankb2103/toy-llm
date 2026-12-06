@@ -99,6 +99,23 @@ The script starts:
 Logs from both processes remain visible in the terminal without launcher-added
 prefixes. Press `Ctrl+C` to stop both processes.
 
+## Private access through Tailscale
+
+To open the learning UI from another device in the same tailnet:
+
+```bash
+./scripts/run-tailscale.sh
+```
+
+ToyLLM remains bound to `127.0.0.1`; Tailscale Serve terminates HTTPS and proxies
+tailnet-authorized traffic to the local app. The launcher refuses to overwrite
+an existing Serve configuration and removes its foreground Serve process when
+you press `Ctrl+C`. On macOS, it also prevents idle sleep while the launcher is
+running so the remote URL does not silently disappear.
+
+This is **Tailscale Serve**, not Funnel. It is private to devices and users
+allowed by the tailnet policy, but it does not add a separate ToyLLM login.
+
 Application modules can create loggers in the normal Python style:
 
 ```python
