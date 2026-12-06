@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "docs/**"
+      - "assets/**"
+      - "lessons/**"
+      - "reference/**"
       - "mkdocs.yml"
       - "requirements-docs.txt"
       - ".github/workflows/pages.yml"
@@ -38,7 +41,10 @@ jobs:
         run: pip install --requirement requirements-docs.txt
 
       - name: Build website
-        run: mkdocs build --strict
+        run: |
+          mkdocs build --strict
+          mkdir --parents site/learn
+          cp --recursive assets lessons reference site/learn/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

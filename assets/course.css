@@ -1,0 +1,193 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fbfaf6;
+  --ink: #20201d;
+  --muted: #65645e;
+  --line: #d8d5ca;
+  --accent: #5546b8;
+  --accent-soft: #ece9ff;
+  --success: #246b45;
+  --error: #9c2f2f;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+main {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0 96px;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.12;
+}
+
+h1 {
+  margin: 8px 0 18px;
+  font-size: clamp(2.4rem, 7vw, 4.7rem);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin-top: 52px;
+  font-size: 1.8rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #17171a;
+  color: #f5f3ed;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 650px;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.28rem;
+}
+
+.mission,
+.callout {
+  margin: 32px 0;
+  padding: 18px 22px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  color: #24203c;
+}
+
+.flow {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.flow div {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 55%);
+}
+
+.flow strong {
+  display: inline-block;
+  min-width: 116px;
+  color: var(--accent);
+}
+
+.quiz {
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.quiz button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz button:hover {
+  border-color: var(--accent);
+}
+
+.quiz [data-feedback] {
+  min-height: 1.6em;
+  margin-bottom: 0;
+  font-weight: 650;
+}
+
+.correct {
+  color: var(--success);
+}
+
+.incorrect {
+  color: var(--error);
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer {
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171715;
+    --ink: #eeece5;
+    --muted: #aaa79d;
+    --line: #44423c;
+    --accent: #b7adff;
+    --accent-soft: #292541;
+  }
+
+  .mission,
+  .callout {
+    color: var(--ink);
+  }
+
+  .flow div {
+    background: rgb(255 255 255 / 3%);
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .quiz {
+    break-inside: avoid;
+  }
+}

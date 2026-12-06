@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToyLLM CLI Execution Path</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Quick reference</p>
+      <h1>ToyLLM CLI execution path</h1>
+
+      <div class="flow">
+        <div><strong>Shell</strong> resolves <code>toyllm</code> from PATH.</div>
+        <div><strong>uv tool</strong> supplies the isolated environment.</div>
+        <div><strong>Entry point</strong> invokes <code>toyllm.cli:main</code>.</div>
+        <div><strong>argparse</strong> converts <code>--debug</code> to a boolean.</div>
+        <div><strong>FileHandler</strong> sends diagnostics to <code>cli.log</code>.</div>
+        <div><strong>Chat loop</strong> owns terminal prompts and responses.</div>
+      </div>
+
+      <h2>Commands</h2>
+      <pre><code>toyllm
+toyllm --debug
+toyllm --help
+tail -f ~/.local/state/toyllm/cli.log
+uv tool list</code></pre>
+
+      <h2>Configuration seam</h2>
+      <pre><code>[project.scripts]
+toyllm = "toyllm.cli:main"</code></pre>
+
+      <p class="small">
+        Related lesson:
+        <a href="../lessons/0001-from-command-to-python.html"
+          >From command to Python</a
+        >.
+      </p>
+    </main>
+  </body>
+</html>

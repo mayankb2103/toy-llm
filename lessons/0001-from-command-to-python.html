@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From `toyllm --debug` to Python</title>
+    <link rel="stylesheet" href="../assets/course.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Lesson 0001 · 5 minutes</p>
+      <h1>From <code>toyllm --debug</code> to Python</h1>
+      <p class="lede">
+        Trace one terminal command through installation, argument parsing, and
+        logging—without treating the command as magic.
+      </p>
+
+      <div class="mission">
+        <strong>Mission connection:</strong> every future model, tool, and agent
+        capability needs a clean executable boundary. This is that boundary.
+      </div>
+
+      <h2>The complete path</h2>
+      <div class="flow">
+        <div>
+          <strong>1 · Shell</strong> finds
+          <code>~/.local/bin/toyllm</code> through <code>PATH</code>.
+        </div>
+        <div>
+          <strong>2 · Entry point</strong> installed metadata maps
+          <code>toyllm</code> to <code>toyllm.cli:main</code>.
+        </div>
+        <div>
+          <strong>3 · argparse</strong> reads <code>sys.argv</code> and turns
+          <code>--debug</code> into <code>args.debug == True</code>.
+        </div>
+        <div>
+          <strong>4 · Logging</strong> chooses DEBUG and attaches a
+          <code>FileHandler</code> to <code>cli.log</code>.
+        </div>
+        <div>
+          <strong>5 · Chat</strong> keeps stdout for prompts and streamed
+          responses, so diagnostics cannot corrupt the interface.
+        </div>
+      </div>
+
+      <h2>Observe it yourself</h2>
+      <pre><code>which toyllm
+toyllm --help
+toyllm --debug
+tail -f ~/.local/state/toyllm/cli.log</code></pre>
+      <p>
+        The important design is not the flag. It is the separation of
+        <em>interaction output</em> from <em>diagnostic output</em>.
+      </p>
+
+      <section class="quiz" data-quiz data-answer="b">
+        <h2>Retrieval check</h2>
+        <p>What actually connects the typed command to <code>main()</code>?</p>
+        <button data-choice="a">
+          The shell directly imports and executes the selected Python module.
+        </button>
+        <button data-choice="b">
+          The installed entry point invokes the configured Python function directly.
+        </button>
+        <button data-choice="c">
+          The isolated environment transforms every argument into formatted logging output.
+        </button>
+        <p data-feedback aria-live="polite"></p>
+      </section>
+
+      <details class="callout">
+        <summary><strong>Prediction:</strong> what changes without <code>--debug</code>?</summary>
+        <p>
+          The same entry point and chat loop run. Only the logger threshold
+          changes from DEBUG to WARNING, so debug records are discarded before
+          the handler writes them.
+        </p>
+      </details>
+
+      <h2>Primary sources</h2>
+      <ul>
+        <li>
+          <a href="https://packaging.python.org/en/latest/specifications/entry-points/"
+            >Python Packaging: Entry Points</a
+          >
+        </li>
+        <li>
+          <a href="https://docs.python.org/3/library/argparse.html"
+            >Python: argparse</a
+          >
+        </li>
+        <li>
+          <a href="https://docs.python.org/3/library/logging.handlers.html"
+            >Python: Logging Handlers</a
+          >
+        </li>
+        <li>
+          <a href="https://docs.astral.sh/uv/guides/tools/">uv: Using Tools</a>
+        </li>
+      </ul>
+
+      <footer>
+        <a href="../reference/cli-execution-path.html">Open the quick reference</a>.
+        Ask your teaching agent about any step that remains unclear.
+      </footer>
+    </main>
+    <script src="../assets/quiz.js"></script>
+  </body>
+</html>

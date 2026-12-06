@@ -16,6 +16,13 @@ The primer establishes the model-level concepts needed for the applied course:
 tokens, logits, sampling, model packages, context windows, KV caching,
 hallucination, and the boundary between the model and its surrounding system.
 
+## Interactive lessons
+
+[Lesson 0001: From `toyllm --debug` to Python](https://mayankb2103.github.io/toy-llm/learn/lessons/0001-from-command-to-python.html)
+
+Trace the installed command through its Python entry point, argument parser, and
+file logger, then complete a short retrieval check.
+
 ## Course direction
 
 The project will progress through:
