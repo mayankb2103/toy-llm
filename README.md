@@ -66,8 +66,13 @@ Follow them from another terminal when troubleshooting:
 tail -f ~/.local/state/toyllm/cli.log
 ```
 
-Override the location with `TOYLLM_LOG_FILE` or reduce logging with
-`TOYLLM_LOG_LEVEL=WARNING`.
+Enable debug logging for a CLI session:
+
+```bash
+toyllm --debug
+```
+
+Override the location with `TOYLLM_LOG_FILE`.
 
 Start the browser interface:
 

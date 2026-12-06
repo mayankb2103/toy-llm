@@ -1,10 +1,12 @@
+import argparse
+import os
 import sys
 from collections.abc import Callable
 from typing import TextIO
 
 from toyllm.chat import ChatService
 from toyllm.demo import create_demo_chat_service
-from toyllm.logging_config import configure_file_logging
+from toyllm.logging_config import LOG_LEVEL_ENV, configure_file_logging
 
 EXIT_COMMANDS = frozenset({"/exit", "/quit"})
 
@@ -39,7 +41,16 @@ def run_chat(
 
 
 def main() -> None:
-    configure_file_logging()
+    parser = argparse.ArgumentParser(description="Chat with ToyLLM.")
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Write DEBUG diagnostics to the CLI log file.",
+    )
+    args = parser.parse_args()
+
+    log_level = "DEBUG" if args.debug else os.getenv(LOG_LEVEL_ENV, "WARNING")
+    configure_file_logging(log_level)
     run_chat(service=create_demo_chat_service())
 
 
