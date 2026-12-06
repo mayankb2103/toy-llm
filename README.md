@@ -3,6 +3,8 @@
 ToyLLM is a hands-on course and evolving Python project for learning how modern
 LLM applications are built around a pretrained open-weight model.
 
+**Course website:** <https://mayankb2103.github.io/toy-llm/>
+
 The project prioritizes applied LLM engineering:
 
 - Local model inference and token generation

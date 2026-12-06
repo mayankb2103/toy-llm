@@ -1,0 +1,46 @@
+site_name: ToyLLM Course
+site_description: A hands-on course in applied LLM engineering
+site_url: https://mayankb2103.github.io/toy-llm/
+repo_url: https://github.com/mayankb2103/toy-llm
+repo_name: mayankb2103/toy-llm
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - LLM Foundations Primer: llm-foundations-primer.md
+
+copyright: Copyright &copy; 2026 Mayank Bansal
