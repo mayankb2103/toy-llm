@@ -25,12 +25,6 @@ class ChatService:
 
         for chunk_count, chunk in enumerate(self._backend.stream(prompt), start=1):
             streamed_chars += len(chunk)
-            logger.debug(
-                "stream.chunk index=%d chunk_chars=%d total_chars=%d",
-                chunk_count,
-                len(chunk),
-                streamed_chars,
-            )
             yield chunk
 
         logger.debug(

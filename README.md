@@ -80,41 +80,15 @@ Start the browser interface:
 uv run toyllm-web
 ```
 
-Start the debug and latency comparison servers together:
+Start the web application:
 
 ```bash
 ./scripts/run-servers.sh
 ```
 
-The script keeps both processes attached to the terminal and stops both when
-you press `Ctrl+C`. Override the default ports with `TOYLLM_DEBUG_PORT` and
-`TOYLLM_LATENCY_PORT`.
-
-## Run the private tailnet application hub
-
-With Tailscale connected on this Mac and the client device:
-
-```bash
-./scripts/run-tailscale.sh
-```
-
-The root URL becomes a private landing page for three isolated applications:
-
-```text
-https://arushi-mac.tail617221.ts.net/
-├── /myFinance → HTTPS port 8443
-├── /jellyfin  → HTTPS port 8444
-└── /toyllm    → HTTPS port 8445
-```
-
-The paths are portal redirects. Each destination uses a different HTTPS port,
-which gives it a separate browser origin and protects myFinance from
-same-origin access by the other apps.
-
-The script starts myFinance when needed, leaves the existing Jellyfin process
-running, starts ToyLLM, prevents idle sleep, and owns the portal/ToyLLM Serve
-processes. Press `Ctrl+C` to stop what it started. This does not use Tailscale
-Funnel and is not public internet hosting.
+Use the **Debug mode** toggle in the sidebar to display request, chunk, and
+timing diagnostics. Keep it disabled when observing normal latency. Override
+the default port with `TOYLLM_WEB_PORT`.
 
 ## Edit in PyCharm
 
