@@ -42,6 +42,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - LLM Foundations Primer: llm-foundations-primer.md
+  - Interactive Notebooks: notebooks.md
   - Lessons:
       - "1. Echo Chat": lessons/01-echo-chat.md
       - "2. Streaming Echo": lessons/02-streaming-echo.md
