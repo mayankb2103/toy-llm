@@ -90,7 +90,7 @@ The script keeps both processes attached to the terminal and stops both when
 you press `Ctrl+C`. Override the default ports with `TOYLLM_DEBUG_PORT` and
 `TOYLLM_LATENCY_PORT`.
 
-## Run privately over Tailscale
+## Run the private tailnet application hub
 
 With Tailscale connected on this Mac and the client device:
 
@@ -98,14 +98,23 @@ With Tailscale connected on this Mac and the client device:
 ./scripts/run-tailscale.sh
 ```
 
-The script runs ToyLLM on loopback port `8510` and exposes it through
-tailnet-only HTTPS. It refuses to replace an existing Tailscale Serve
-configuration and prevents idle sleep while running. Press `Ctrl+C` to stop
-ToyLLM and its Serve process and restore normal sleep behavior.
+The root URL becomes a private landing page for three isolated applications:
 
-This does not use Tailscale Funnel and is not public internet hosting. Access is
-controlled by your tailnet membership and ACL/grant policy. Override the local
-port with `TOYLLM_TAILSCALE_PORT`.
+```text
+https://arushi-mac.tail617221.ts.net/
+├── /myFinance → HTTPS port 8443
+├── /jellyfin  → HTTPS port 8444
+└── /toyllm    → HTTPS port 8445
+```
+
+The paths are portal redirects. Each destination uses a different HTTPS port,
+which gives it a separate browser origin and protects myFinance from
+same-origin access by the other apps.
+
+The script starts myFinance when needed, leaves the existing Jellyfin process
+running, starts ToyLLM, prevents idle sleep, and owns the portal/ToyLLM Serve
+processes. Press `Ctrl+C` to stop what it started. This does not use Tailscale
+Funnel and is not public internet hosting.
 
 ## Edit in PyCharm
 

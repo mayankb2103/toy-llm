@@ -99,7 +99,7 @@ The script starts:
 Logs from both processes remain visible in the terminal without launcher-added
 prefixes. Press `Ctrl+C` to stop both processes.
 
-## Private access through Tailscale
+## Private access through the tailnet hub
 
 To open the learning UI from another device in the same tailnet:
 
@@ -107,11 +107,14 @@ To open the learning UI from another device in the same tailnet:
 ./scripts/run-tailscale.sh
 ```
 
+The root hostname presents a landing portal. `/myFinance`, `/jellyfin`, and
+`/toyllm` redirect to HTTPS ports 8443, 8444, and 8445 respectively. Ports are
+part of the browser origin, so the applications remain isolated even though the
+portal exposes memorable path entry points.
+
 ToyLLM remains bound to `127.0.0.1`; Tailscale Serve terminates HTTPS and proxies
-tailnet-authorized traffic to the local app. The launcher refuses to overwrite
-an existing Serve configuration and removes its foreground Serve process when
-you press `Ctrl+C`. On macOS, it also prevents idle sleep while the launcher is
-running so the remote URL does not silently disappear.
+tailnet-authorized traffic to it. Remote ToyLLM runs at WARNING log level so
+prompt contents are not written to debug logs.
 
 This is **Tailscale Serve**, not Funnel. It is private to devices and users
 allowed by the tailnet policy, but it does not add a separate ToyLLM login.
