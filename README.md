@@ -50,6 +50,13 @@ Start the browser interface:
 uv run toyllm-web
 ```
 
+Run the debug and latency comparison servers on separate ports:
+
+```bash
+uv run toyllm-web --port 8501 --log-level DEBUG --chunk-delay 0.04
+uv run toyllm-web --port 8502 --log-level WARNING --chunk-delay 0
+```
+
 ## Edit in PyCharm
 
 Open the repository root as the project and select `.venv/bin/python` as the

@@ -4,6 +4,7 @@ from typing import TextIO
 
 from toyllm.chat import ChatService
 from toyllm.demo import create_demo_chat_service
+from toyllm.logging_config import configure_logging
 
 EXIT_COMMANDS = frozenset({"/exit", "/quit"})
 
@@ -38,6 +39,7 @@ def run_chat(
 
 
 def main() -> None:
+    configure_logging()
     run_chat(service=create_demo_chat_service())
 
 

@@ -79,6 +79,36 @@ uv run toyllm-web
 
 Enter a sufficiently long prompt to make the incremental output visible.
 
+## Debug and latency modes
+
+ToyLLM configures its own logger namespace at `DEBUG` by default. It records
+stream start, chunk sizes, accumulated characters, and completion without
+enabling noisy debug logs from Streamlit or other dependencies.
+
+Run the normal learning configuration:
+
+```bash
+uv run toyllm-web --port 8501 --log-level DEBUG --chunk-delay 0.04
+```
+
+When measuring latency, remove logging and the echo backend's artificial delay:
+
+```bash
+uv run toyllm-web --port 8502 --log-level WARNING --chunk-delay 0
+```
+
+Application modules can create loggers in the normal Python style:
+
+```python
+import logging
+
+logger = logging.getLogger(__name__)
+logger.debug("useful diagnostic value=%s", value)
+```
+
+Because the module name begins with `toyllm`, the package logger configuration
+automatically applies.
+
 ## Deliberately deferred
 
 The stream currently contains only strings. Later lessons will introduce
