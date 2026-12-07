@@ -32,6 +32,12 @@ theme:
 plugins:
   - search
 
+extra_css:
+  - assets/stylesheets/primer-visuals.css
+
+extra_javascript:
+  - assets/javascripts/primer-visuals.js
+
 markdown_extensions:
   - admonition
   - attr_list

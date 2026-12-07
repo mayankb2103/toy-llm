@@ -33,6 +33,27 @@ probability distribution. Greedy decoding chooses the highest-probability token;
 sampling chooses from the distribution according to settings such as
 temperature, top-k, and top-p.
 
+<div class="llm-visual" data-visual="autoregressive">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">Step through it</p>
+      <h3>One token, then the loop starts again</h3>
+    </div>
+  </div>
+  <div class="viz-token-row" data-token-row>
+    <span class="viz-token">An</span><span class="viz-token"> LLM</span>
+  </div>
+  <div class="viz-probabilities" data-probabilities></div>
+  <div class="llm-visual__controls">
+    <button type="button" data-primary data-next>Generate next token</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <p class="llm-visual__caption" data-caption>
+    The prompt is tokenized. One forward pass produces a score for every possible next token.
+  </p>
+  <noscript><p class="viz-noscript">Generation repeats: input tokens → logits → select one token → append → repeat.</p></noscript>
+</div>
+
 ## 2. What comes in a pretrained model package
 
 The complete model package is more than a weights file:
@@ -55,6 +76,29 @@ A GGUF file may bundle weights and much of this metadata into one artifact.
 Hugging Face repositories commonly store them as files such as
 `model.safetensors`, `config.json`, `tokenizer.json`, and
 `tokenizer_config.json`.
+
+<div class="llm-visual" data-visual="package">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">Assemble the runtime</p>
+      <h3>Weights alone are not a usable model</h3>
+    </div>
+  </div>
+  <div class="viz-package-grid">
+    <div class="viz-package" data-package="weights"><strong>Weights</strong>Learned numbers</div>
+    <div class="viz-package" data-package="architecture"><strong>Architecture</strong>Where numbers go</div>
+    <div class="viz-package" data-package="tokenizer"><strong>Tokenizer</strong>Text ↔ IDs</div>
+    <div class="viz-package" data-package="special"><strong>Special tokens</strong>Control markers</div>
+    <div class="viz-package" data-package="template"><strong>Chat template</strong>Role protocol</div>
+  </div>
+  <div class="viz-package-status" data-package-status></div>
+  <div class="llm-visual__controls">
+    <button type="button" data-primary data-package-action="complete">Compatible package</button>
+    <button type="button" data-package-action="tokenizer">Swap tokenizer</button>
+    <button type="button" data-package-action="template">Remove chat template</button>
+  </div>
+  <p class="llm-visual__caption">The files are separate, but their meanings were trained together.</p>
+</div>
 
 ## 3. What training contributes
 
@@ -101,6 +145,61 @@ Chat history is therefore serialized input. Long-term memory is application data
 that must be selected and inserted into that input. If information is neither in
 the weights nor in the current context, the model cannot use it.
 
+<div class="llm-visual" data-visual="tokenizer">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">Tokenizer microscope</p>
+      <h3>Characters, bytes, and tokens are different layers</h3>
+    </div>
+    <select data-tokenizer-example aria-label="Tokenizer example">
+      <option value="english">English</option>
+      <option value="unicode">Unicode</option>
+      <option value="json">Tool JSON</option>
+    </select>
+  </div>
+  <div class="viz-tokenizer-grid">
+    <div class="viz-panel"><h4>Characters</h4><div class="viz-character-row" data-characters></div></div>
+    <div class="viz-panel"><h4>UTF-8 bytes</h4><div class="viz-byte-row" data-bytes></div></div>
+    <div class="viz-panel"><h4>Illustrative tokens</h4><div class="viz-token-row" data-tokens></div></div>
+  </div>
+  <p class="llm-visual__caption" data-caption></p>
+</div>
+
+<div class="llm-visual" data-visual="context">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">Context is not memory</p>
+      <h3>Stored information must be moved into the current request</h3>
+    </div>
+  </div>
+  <div class="viz-context-layout">
+    <div class="viz-memory-bank">
+      <strong>Long-term store</strong>
+      <div class="viz-memory-card" data-memory-card>Preference: concise explanations</div>
+      <div class="viz-memory-card">Past project decision</div>
+    </div>
+    <div class="viz-context-window">
+      <strong>Current context window</strong>
+      <div class="viz-memory-card">System instructions</div>
+      <div class="viz-memory-card">Recent chat history</div>
+      <div data-context-memory><div class="viz-memory-card">No retrieved memory</div></div>
+      <div class="viz-budget">
+        <div class="viz-budget__track">
+          <span class="viz-budget__segment viz-budget__segment--system" style="width:22%"></span>
+          <span class="viz-budget__segment viz-budget__segment--history" style="width:38%"></span>
+          <span class="viz-budget__segment viz-budget__segment--memory" data-memory-segment style="width:0%"></span>
+          <span class="viz-budget__segment viz-budget__segment--free" data-free-segment style="width:40%"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="llm-visual__controls">
+    <button type="button" data-primary data-retrieve>Retrieve relevant memory</button>
+    <button type="button" data-clear-memory>Clear retrieval</button>
+  </div>
+  <p class="llm-visual__caption" data-caption></p>
+</div>
+
 ## 5. Prefill, decoding, and the KV cache
 
 Inference has two useful phases:
@@ -130,6 +229,35 @@ Important runtime measurements include:
 - Context capacity and utilization
 - Process and KV-cache memory
 
+<div class="llm-visual" data-visual="cache">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">Compute versus memory</p>
+      <h3>KV cache avoids recomputing the full prefix</h3>
+    </div>
+  </div>
+  <div class="viz-cache-columns">
+    <div class="viz-cache-column">
+      <h4>Without cache: recompute every position</h4>
+      <div class="viz-cache-row" data-no-cache></div>
+    </div>
+    <div class="viz-cache-column">
+      <h4>With cache: reuse old K/V, compute one new position</h4>
+      <div class="viz-cache-row" data-cache></div>
+    </div>
+  </div>
+  <div class="viz-metrics">
+    <div class="viz-metric"><strong data-compute>4 vs 1</strong><span>positions computed this step</span></div>
+    <div class="viz-metric"><strong data-cache-memory>4 cached</strong><span>positions retained in memory</span></div>
+    <div class="viz-metric"><strong>Same output</strong><span>cache changes efficiency, not meaning</span></div>
+  </div>
+  <div class="llm-visual__controls">
+    <button type="button" data-primary data-cache-step>Generate another token</button>
+    <button type="button" data-cache-reset>Reset</button>
+  </div>
+  <p class="llm-visual__caption" data-caption></p>
+</div>
+
 ## 6. Sampling changes behavior, not knowledge
 
 The same model and prompt can produce different outputs depending on decoding:
@@ -144,6 +272,27 @@ The same model and prompt can produce different outputs depending on decoding:
 
 These controls influence diversity and stability. They do not add knowledge,
 increase the context window, or guarantee factuality.
+
+<div class="llm-visual" data-visual="sampling">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">Sampling playground</p>
+      <h3>Temperature reshapes probabilities, not knowledge</h3>
+    </div>
+  </div>
+  <label class="viz-slider-row">
+    <span>Temperature</span>
+    <input type="range" min="0.3" max="1.6" value="0.7" step="0.1" data-temperature>
+    <strong data-temperature-value>0.7</strong>
+  </label>
+  <div class="viz-probabilities" data-probabilities></div>
+  <div class="llm-visual__controls">
+    <button type="button" data-primary data-sample>Sample next token</button>
+    <button type="button" data-sample-reset>Clear samples</button>
+  </div>
+  <div class="viz-samples" data-samples aria-live="polite"></div>
+  <p class="llm-visual__caption">Lower temperature concentrates probability on likely tokens. Higher temperature makes alternatives easier to sample.</p>
+</div>
 
 ## 7. Why models hallucinate
 
@@ -196,6 +345,23 @@ Model runtime
   -> tracing and evaluation
   -> API and user experience
 ```
+
+<div class="llm-visual">
+  <div class="llm-visual__header">
+    <div>
+      <p class="llm-visual__eyebrow">System boundary</p>
+      <h3>The model predicts; the application makes it useful</h3>
+    </div>
+  </div>
+  <div class="viz-stack">
+    <div class="viz-stack__layer"><strong>Interface</strong><span>CLI, web chat, streaming and approvals</span></div>
+    <div class="viz-stack__layer"><strong>Harness</strong><span>Context, budgets, permissions, loops and recovery</span></div>
+    <div class="viz-stack__layer"><strong>Capabilities</strong><span>Tools, retrieval, memory, skills and MCP</span></div>
+    <div class="viz-stack__layer"><strong>Model runtime</strong><span>Tokenizer, chat template, inference, cache and sampling</span></div>
+    <div class="viz-stack__layer"><strong>Weights</strong><span>Learned capability and knowledge encoded in parameters</span></div>
+  </div>
+  <p class="llm-visual__caption">ChatGPT-, Claude-, and Gemini-like products combine all five layers. The model is central, but it is not the whole product.</p>
+</div>
 
 ## 9. Required mental checklist
 
